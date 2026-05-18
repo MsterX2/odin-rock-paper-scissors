@@ -13,6 +13,7 @@ function getHumanChoice() {
 }
 
 function playRound(humanChoice, computerChoice) {
+    const result = document.querySelector("#result")
     if (humanChoice === computerChoice) {
         console.log("Tie both play de same");
         return;
@@ -20,28 +21,48 @@ function playRound(humanChoice, computerChoice) {
     if ((humanChoice === "rock" && computerChoice == "scissors") ||
         (humanChoice === "scissors" && computerChoice == "paper") ||
         (humanChoice === "paper" && computerChoice == "rock")) {
-            console.log(`Player win! ${humanChoice} beats ${computerChoice}`)
+            result.textContent = `Player win! ${humanChoice} beats ${computerChoice}`;
             return "win"
         }
-    console.log(`You lose! ${computerChoice} beats ${humanChoice}`)
+    result.textContent =  `You lose! ${computerChoice} beats ${humanChoice}`;
     return "lose"
 }
+let humanScore = 0;
+let computerScore = 0;
 
-function playGame() {
-    let humanScore = 0;
-    let computerScore = 0;
-    console.log({humanScore, computerScore})
-    for (let i = 0; i < 5; i++) {
-        const humanSelection = getHumanChoice()
-        const computerSelection = getComputerChoice()
-        const result = playRound(humanSelection, computerSelection)
-        if (result === "win") humanScore++;
-        else if (result === "lose") computerScore++
-        console.log({humanScore, computerScore})
-    }
-    if (humanScore > computerScore) console.log("user win")
-    else if (humanScore < computerScore) console.log("computer win")
-    else console.log("both get tie")
+const scissorsButton= document.querySelector("#scissors");
+const paperButton = document.querySelector("#paper");
+const rockButton = document.querySelector("#rock");
+
+scissorsButton.addEventListener("click", playGame)
+paperButton.addEventListener("click", playGame)
+rockButton.addEventListener("click", playGame)
+
+
+function playGame(event) {
+    const humanSelection = event.target.id
+    const computerSelection = getComputerChoice()
+    const result = playRound(humanSelection, computerSelection)
+    if (humanScore === 5) endGame("human")
+    if (computerScore === 5) endGame("computer")
+    // score.textContent = `human score: ${humanScore}
+    // computer score: ${computerScore})`
+    // for (let i = 0; i < 5; i++) {
+    //     const humanSelection = getHumanChoice()
+    //     const computerSelection = getComputerChoice()
+    //     const result = playRound(humanSelection, computerSelection)
+    //     if (result === "win") humanScore++;
+    //     else if (result === "lose") computerScore++
+    //     console.log({humanScore, computerScore})
+    // }
+    // if (humanScore > computerScore) console.log("user win")
+    // else if (humanScore < computerScore) console.log("computer win")
+    // else console.log("both get tie")
 }
 
-playGame()
+function endGame(winner) {
+    const ui = document.querySelector("#game")
+    const winnerText = document.createElement("p")
+    winnerText.textContent = `The winner is ${winner}`
+    ui = winnerText
+}
