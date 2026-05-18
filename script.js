@@ -15,7 +15,7 @@ function getHumanChoice() {
 function playRound(humanChoice, computerChoice) {
     const result = document.querySelector("#result")
     if (humanChoice === computerChoice) {
-        console.log("Tie both play de same");
+        result.textContent = "Tie both play de same";
         return;
     }
     if ((humanChoice === "rock" && computerChoice == "scissors") ||
@@ -28,8 +28,9 @@ function playRound(humanChoice, computerChoice) {
     return "lose"
 }
 let humanScore = 0;
+const uiHumanScore = document.querySelector("#human-score")
 let computerScore = 0;
-
+const uiComputerScore = document.querySelector("#computer-score")
 const scissorsButton= document.querySelector("#scissors");
 const paperButton = document.querySelector("#paper");
 const rockButton = document.querySelector("#rock");
@@ -43,26 +44,27 @@ function playGame(event) {
     const humanSelection = event.target.id
     const computerSelection = getComputerChoice()
     const result = playRound(humanSelection, computerSelection)
-    if (humanScore === 5) endGame("human")
-    if (computerScore === 5) endGame("computer")
-    // score.textContent = `human score: ${humanScore}
-    // computer score: ${computerScore})`
-    // for (let i = 0; i < 5; i++) {
-    //     const humanSelection = getHumanChoice()
-    //     const computerSelection = getComputerChoice()
-    //     const result = playRound(humanSelection, computerSelection)
-    //     if (result === "win") humanScore++;
-    //     else if (result === "lose") computerScore++
-    //     console.log({humanScore, computerScore})
-    // }
-    // if (humanScore > computerScore) console.log("user win")
-    // else if (humanScore < computerScore) console.log("computer win")
-    // else console.log("both get tie")
+    if (result === "win") {
+        humanScore++;
+        uiHumanScore.textContent = `human: ${humanScore}`
+        if (humanScore === 5) endGame("human")
+    }
+    else if (result === "lose") {
+        computerScore++
+        uiComputerScore.textContent = `computer: ${computerScore}`
+
+        if (computerScore === 5) endGame("computer")
+    }
 }
 
 function endGame(winner) {
-    const ui = document.querySelector("#game")
+    ui = document.querySelector("#game")
     const winnerText = document.createElement("p")
+    const resetButton = document.createElement("button")
+    resetButton.textContent = "reset"
+    resetButton.addEventListener("click", () => {
+        location.reload()
+    })
     winnerText.textContent = `The winner is ${winner}`
-    ui = winnerText
+    ui.replaceChildren(winnerText, resetButton)
 }
